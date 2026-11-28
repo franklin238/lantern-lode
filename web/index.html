@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Lantern & Lode · a daily cave on gno.land</title>
+  <meta name="description" content="A new cave every day, the same for everyone. Plan your route, take the treasure, climb out before the lantern dies. Scores live on gno.land." />
+  <meta name="theme-color" content="#0b0a0f" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0a0f'/%3E%3Ccircle cx='32' cy='34' r='14' fill='%23ffb547'/%3E%3Crect x='24' y='14' width='16' height='6' rx='2' fill='%23c9a06a'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <span class="lamp" aria-hidden="true"></span>
+      <div>
+        <h1>Lantern &amp; Lode</h1>
+        <p id="caveTitle" class="sub">Loading today's cave…</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button id="howBtn" class="ghost" type="button">How to play</button>
+      <button id="walletBtn" class="primary" type="button">Connect Adena</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="stage" aria-label="The cave">
+      <div class="hud" role="status" aria-live="polite">
+        <div class="meter">
+          <span class="label">Oil</span>
+          <div class="bar"><div id="oilFill"></div></div>
+          <span id="oilText" class="num">20</span>
+        </div>
+        <div class="chips">
+          <span class="chip" title="Pick swings left">⛏ <b id="picksText">2</b></span>
+          <span class="chip" title="Treasure collected">◆ <b id="treasureText">0</b></span>
+          <span class="chip" title="Steps taken">Steps <b id="stepsText">0</b></span>
+        </div>
+      </div>
+      <div class="board-wrap">
+        <canvas id="cave" width="540" height="540" aria-label="Cave map. Use the arrow keys to move."></canvas>
+        <div id="banner" class="banner" hidden></div>
+      </div>
+      <div class="route-row">
+        <code id="routeText" class="route" title="Your route">—</code>
+        <div class="btns">
+          <button id="undoBtn" class="ghost" type="button" title="Undo (Backspace)">Undo</button>
+          <button id="resetBtn" class="ghost" type="button" title="Start over (R)">Reset</button>
+        </div>
+      </div>
+      <div class="pad" aria-label="Move">
+        <button data-move="U" type="button" aria-label="Up">▲</button>
+        <button data-move="L" type="button" aria-label="Left">◀</button>
+        <button data-move="D" type="button" aria-label="Down">▼</button>
+        <button data-move="R" type="button" aria-label="Right">▶</button>
+      </div>
+      <button id="sendBtn" class="primary big" type="button" disabled>Reach the ladder to score</button>
+      <p id="sendMsg" class="msg" role="status"></p>
+    </section>
+
+    <aside class="side">
+      <section class="card">
+        <h2>Today's board</h2>
+        <ol id="board" class="board"><li class="muted">Loading…</li></ol>
+        <p class="muted small" id="totals"></p>
+      </section>
+      <section class="card" id="meCard" hidden>
+        <h2>Your gnome</h2>
+        <dl id="me" class="me"></dl>
+      </section>
+      <section class="card">
+        <h2>Legend</h2>
+        <ul class="legend">
+          <li><i class="t gem"></i> Gem <b>+10</b></li>
+          <li><i class="t geode"></i> Geode in rock <b>+30</b>, dig for it</li>
+          <li><i class="t flask"></i> Oil flask <b>+6 oil</b></li>
+          <li><i class="t rock"></i> Rock: a pick swing breaks it (3 oil)</li>
+          <li><i class="t exit"></i> Ladder out: end here</li>
+        </ul>
+        <p class="small muted">Score = treasure + 2 × oil left. Best run of the day counts; ties go to the earlier run.</p>
+      </section>
+      <p class="small muted foot">
+        Scores are kept by the <a id="realmLink" href="#" target="_blank" rel="noopener">lode realm on gno.land</a>.
+        Testnet: free tokens at <a href="https://faucet.gno.land" target="_blank" rel="noopener">faucet.gno.land</a>.
+      </p>
+    </aside>
+  </main>
+
+  <dialog id="how">
+    <h2>How to play</h2>
+    <ol>
+      <li>Every day there's a new cave, the same for every player.</li>
+      <li>Move your gnome with the <b>arrow keys</b>, <b>WASD</b>, the pad, or a swipe. Each step burns 1 oil; you start with 20.</li>
+      <li>Walking into rock swings a pick and breaks through, for 3 oil. You have 2 swings.</li>
+      <li>Collect gems (+10), dig out the geode (+30), grab oil flasks (+6 oil).</li>
+      <li>End on the ladder. <b>Score = treasure + 2 × oil left.</b> Run dry and the lantern goes out.</li>
+      <li>Happy with your run? <b>Send it</b>: one Adena transaction, and gno.land replays it and ranks it. Try as often as you like; your best counts.</li>
+    </ol>
+    <p class="small muted">Undo: Backspace or Z · Start over: R · Send: Enter</p>
+    <form method="dialog"><button class="primary" type="submit">Let's dig</button></form>
+  </dialog>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
