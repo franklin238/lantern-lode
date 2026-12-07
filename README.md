@@ -3,7 +3,8 @@
 **A new cave every day, the same for every gnome. Plan a route, take the treasure, climb out before the lantern dies. The cave, the referee and the leaderboard all live on gno.land.**
 
 - **Play:** https://lantern-lode.vercel.app *(web app, Adena wallet)*
-- **Realm:** `gno.land/r/<deployer>/lode` on the Onyx testnet (`onyx-1`), browsable in gnoweb
+- **Realm:** [`gno.land/r/g1uepjxe025jhquq7laee2qvnrp2kv2mp7uwc6ml/lode`](https://onyx.testnets.gno.land/r/g1uepjxe025jhquq7laee2qvnrp2kv2mp7uwc6ml/lode) on the Onyx testnet (`onyx-1`)
+- **Deployed:** block 1,698,915, tx `8qrkl/4dznBudg5qlRIz1/mhorfuJ7uP+BkR1WXB37g=`
 - Built for the Gnome Tavern hackathon.
 
 ## The game
