@@ -1,7 +1,6 @@
 package lode
 
 import (
-	"chain/runtime"
 	"strings"
 	"time"
 )
@@ -202,7 +201,14 @@ func atoi(s string) int {
 	return n
 }
 
+// selfPath is this realm's package path, learned once when the realm is deployed.
+var selfPath string
+
+func init(cur realm) {
+	selfPath = cur.PkgPath()
+}
+
 // pkgPath is this realm's path for links, like "/r/g1.../lode".
 func pkgPath() string {
-	return strings.TrimPrefix(runtime.CurrentRealm().PkgPath(), "gno.land")
+	return strings.TrimPrefix(selfPath, "gno.land")
 }

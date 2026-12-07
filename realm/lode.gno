@@ -9,6 +9,7 @@ package lode
 
 import (
 	"chain"
+	"chain/runtime"
 	"strings"
 	"time"
 
@@ -76,7 +77,7 @@ func Submit(cur realm, route string) int {
 	if err != "" {
 		panic(err)
 	}
-	height := chain.BlockHeight()
+	height := runtime.ChainHeight()
 
 	r := &Run{ID: nextRun, Day: day, Player: caller, Route: route, Status: res.Status,
 		Score: res.Score, Treasure: res.Treasure, Oil: res.Oil, Height: height}
@@ -84,16 +85,13 @@ func Submit(cur realm, route string) int {
 	runs.Set(pad(r.ID), r)
 
 	// The day's board keeps each player's best run.
-	var board *avl.Tree
-	if v, ok := boards.Get(pad(day)); ok {
-		board = v.(*avl.Tree)
-	} else {
+	board, ok := boards.Get(pad(day)).(*avl.Tree)
+	if !ok {
 		board = avl.NewTree()
 		boards.Set(pad(day), board)
 	}
 	key := string(caller)
-	if v, ok := board.Get(key); ok {
-		e := v.(*Entry)
+	if e, ok := board.Get(key).(*Entry); ok {
 		e.Attempts++
 		if res.Score > e.Score {
 			e.Score, e.Treasure, e.Oil, e.RunID, e.Height = res.Score, res.Treasure, res.Oil, r.ID, height
@@ -104,10 +102,8 @@ func Submit(cur realm, route string) int {
 	}
 
 	// Player record and daily streak.
-	var p *Player
-	if v, ok := players.Get(key); ok {
-		p = v.(*Player)
-	} else {
+	p, ok := players.Get(key).(*Player)
+	if !ok {
 		p = &Player{Addr: caller}
 		players.Set(key, p)
 	}
@@ -140,12 +136,12 @@ func Submit(cur realm, route string) int {
 
 // Board returns day `day`'s entries, best first (ties: earlier block first).
 func Board(day int) []*Entry {
-	v, ok := boards.Get(pad(day))
+	board, ok := boards.Get(pad(day)).(*avl.Tree)
 	if !ok {
 		return nil
 	}
 	var out []*Entry
-	v.(*avl.Tree).Iterate("", "", func(_ string, val any) bool {
+	board.Iterate("", "", func(_ string, val any) bool {
 		out = append(out, val.(*Entry))
 		return false
 	})
@@ -170,18 +166,14 @@ func better(a, b *Entry) bool {
 
 // GetRun returns run `id`, or nil.
 func GetRun(id int) *Run {
-	if v, ok := runs.Get(pad(id)); ok {
-		return v.(*Run)
-	}
-	return nil
+	r, _ := runs.Get(pad(id)).(*Run)
+	return r
 }
 
 // GetPlayer returns a player's record, or nil.
 func GetPlayer(addr address) *Player {
-	if v, ok := players.Get(string(addr)); ok {
-		return v.(*Player)
-	}
-	return nil
+	p, _ := players.Get(string(addr)).(*Player)
+	return p
 }
 
 // Totals: runs ever submitted and players ever seen.

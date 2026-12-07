@@ -5,6 +5,6 @@ export const CONFIG = {
   rpc: "https://rpc.onyx.testnets.gno.land:443",
   gnoweb: "https://onyx.testnets.gno.land",
   pkgPath: "gno.land/r/REPLACE_WITH_DEPLOYER_ADDRESS/lode",
-  gasWanted: 8_000_000,
-  gasFee: "8000ugnot",
+  gasWanted: 30_000_000, // a run uses about 10M; fee floor is 1 ugnot per 1,000 gas
+  gasFee: "30000ugnot",
 };
